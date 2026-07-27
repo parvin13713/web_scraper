@@ -27,8 +27,8 @@ def main():
     create_database()
 
     scrapers = [
-        (scrape_hacker_news, "Technology"),
-        (scrape_ai_news, "AI")
+            (scrape_ai_news, "AI"),
+            (scrape_hacker_news, "Technology")
     ]
 
     for scraper, category in scrapers:

@@ -6,17 +6,7 @@ def scrape_hacker_news():
 
     url = "https://news.ycombinator.com/"
 
-    headers = {
-        "User-Agent": "Mozilla/5.0"
-    }
-
-    response = requests.get(
-        url,
-        headers=headers,
-        timeout=10
-    )
-
-    response.raise_for_status()
+    response = requests.get(url)
 
     soup = BeautifulSoup(response.text, "lxml")
 
@@ -30,10 +20,14 @@ def scrape_hacker_news():
 
         if link and link.startswith("http"):
 
+            if "huggingface.co" in link:
+                continue
+
             articles.append({
                 "title": title.text,
                 "link": link,
-                "source": "Hacker News"
+                "source": "Hacker News",
+                "category": "Technology"
             })
 
     return articles

@@ -22,15 +22,27 @@ def scrape_ai_news():
 
     articles = []
 
-    titles = soup.select("h3")
+    links = soup.find_all("a", href=True)
 
-    for title in titles[:5]:
+    for link in links:
 
-        articles.append({
-            "title": title.text.strip(),
-            "link": url,
-            "source": "HuggingFace",
-            "category": "AI"
-        })
+        href = link["href"]
+        title = link.text.strip()
 
-    return articles
+        # حذف اطلاعات اضافی مثل نویسنده و تعداد کامنت
+        if "    " in title:
+            title = title.split("    ")[0].strip()
+
+        if "/blog/" in href and title and title.lower() != "view all":
+
+            if href.startswith("/"):
+                href = "https://huggingface.co" + href
+
+            articles.append({
+                "title": title,
+                "link": href,
+                "source": "HuggingFace",
+                "category": "AI"
+            })
+
+    return articles[:5]
